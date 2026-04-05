@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BOY DEVIS-OFF V2</title>
+<style>
+body { 
+    margin:0; 
+    background:#0A0B2F; 
+    font-family: Arial, sans-serif; 
+    color:white; 
+}
+header { 
+    padding:15px; 
+    color:#FFD700; 
+    font-weight:bold; 
+    border-bottom:1px solid #FFD700; 
+    text-align:center; 
+    text-shadow:0 0 10px #FFD700;
+}
+.container { 
+    padding:20px; 
+    max-width:600px; 
+    margin:auto; 
+}
+input, select { 
+    width:100%; 
+    padding:12px; 
+    margin:10px 0; 
+    background:#0C0D3A; 
+    border:1px solid #4169E1; 
+    color:white; 
+    font-size:16px; 
+    outline:none; 
+    box-shadow:0 0 10px #4169E1;
+}
+button { 
+    width:100%; 
+    padding:15px; 
+    margin-top:15px; 
+    background:#4169E1; 
+    border:none; 
+    color:white; 
+    font-weight:bold; 
+    cursor:pointer; 
+    box-shadow:0 0 10px #4169E1,0 0 20px #4169E1; 
+    transition:0.3s; 
+}
+button:hover { 
+    transform:scale(1.05); 
+    box-shadow:0 0 20px #4169E1,0 0 40px #4169E1; 
+}
+.preview { 
+    margin-top:20px; 
+    padding:15px; 
+    border:1px solid #FFD700; 
+    background:rgba(255,215,0,0.05); 
+    white-space: pre-line;
+}
+.title { 
+    text-align:center; 
+    font-size:20px; 
+    margin-bottom:20px; 
+    color:#FFD700; 
+    text-shadow:0 0 10px #FFD700; 
+}
+.bottom-buttons { 
+    margin-top:40px; 
+    text-align:center; 
+}
+.bottom-buttons div { 
+    margin-bottom:10px; 
+    font-size:18px; 
+    color:#FFD700; 
+    text-shadow:0 0 5px #FFD700; 
+}
+.bottom-buttons button { 
+    margin:5px; 
+    padding:12px 20px; 
+    border-radius:8px; 
+    font-weight:bold; 
+    cursor:pointer; 
+}
+</style>
+</head>
+<body>
+
+<header> BOY DEVIS-OFF </header>
+
+<div class="container">
+
+<div class="title">OFF STIGMATES DEVIS</div>
+
+<!-- Champs utilisateur -->
+<input id="email" placeholder="Ton email" oninput="updatePreview()">
+<input id="name" placeholder="Ton nom" oninput="updatePreview()">
+<input id="numero" placeholder="Número de la cible" oninput="updatePreview()">
+
+<!-- Sélection des parties -->
+<select id="parte" onchange="updatePreview()">
+  <option value="">-- Selecciona la Parte --</option>
+  <option value="1">Parte 1: Comportamiento abusivo reiterado</option>
+  <option value="2">Parte 2: Alerta de fraude y contenido engañoso</option>
+  <option value="3">Parte 3: Bloqueo injustificado por actividad sospechosa</option>
+  <option value="4">Parte 4: Cuenta deshabilitada sin aviso previo</option>
+  <option value="5">Parte 5: Solicitud final de restauración urgente</option>
+</select>
+
+<button onclick="sendMail()">ENVOYER AUX SUPPORTS</button>
+
+<!-- Aperçu du message -->
+<div class="preview" id="preview-text">-</div>
+
+<!-- Boutons Chaîne, Groupe, Owner -->
+<div class="bottom-buttons">
+  <div>Accesos rápidos WhatsApp</div>
+  <button onclick="window.open('https://whatsapp.com/channel/0029VbCTph6C1FuKu894yi0A','_blank')" style="background:cyan; color:#050505; box-shadow:0 0 10px cyan;">Chaîne officielle</button>
+  <button onclick="window.open('https://chat.whatsapp.com/HscKZ0QTuWs2NFzZg0Pd46?mode=gi_t','_blank')" style="background:magenta; color:white; box-shadow:0 0 10px magenta;">Groupe officiel</button>
+  <button onclick="window.open('https://wa.me/923108743476','_blank')" style="background:lime; color:#050505; box-shadow:0 0 10px lime;">Owner</button>
+</div>
+
+</div>
+
+<script>
+// Contenu des parties
+const partes = {
+  1: {
+    subject: "⚡😢 Comportamiento abusivo reiterado que compromete la seguridad",
+    body: `Hola equipo de soporte de WhatsApp 🙏💔,
+
+Les escribo con gran preocupación y tristeza 😢 para reportar un comportamiento abusivo reiterado relacionado con mi número {NUMERO}. Este tipo de acciones compromete la seguridad y la confianza en la plataforma.
+
+Mi cuenta contiene años de conversaciones importantes con familiares y amigos. La interrupción del acceso me genera ansiedad 😔 y dificulta mantener contacto con personas queridas.
+
+Ruego encarecidamente que revisen este caso con urgencia ⚠️ y restablezcan mi cuenta lo antes posible.
+
+Atentamente,
+{NOMBRE}
+Email: {EMAIL}
+Número: {NUMERO}`
+  },
+  2: {
+    subject: "🛑💌 Alerta de fraude y contenido engañoso",
+    body: `Estimado equipo de soporte de WhatsApp 😢,
+
+Estoy profundamente preocupado por un posible uso fraudulento relacionado con mi cuenta {NUMERO} 🙏. Nunca he compartido contenido engañoso ni ilegal. El bloqueo de mi cuenta afecta directamente mi comunicación con familiares y amigos.
+
+Este número es crucial para mantener relaciones importantes y recuerdos valiosos 💔. La pérdida prolongada causa gran estrés y desesperación.
+
+Les pido que revisen con urgencia este caso ⚠️ y me ayuden a recuperar mi acceso cuanto antes.
+
+Gracias por su comprensión.
+
+Atentamente,
+{NOMBRE}
+Email: {EMAIL}
+Número: {NUMERO}`
+  },
+  3: {
+    subject: "🔔😢 Bloqueo injustificado por actividad sospechosa",
+    body: `Hola soporte de WhatsApp 🙏,
+
+Mi cuenta {NUMERO} ha sido bloqueada injustamente 😔 sin explicación. Esto interfiere gravemente con mis comunicaciones personales y familiares 💔.
+
+Siempre he usado mi cuenta de forma responsable y legítima. La situación me genera ansiedad y preocupación 😢.
+
+Por favor, revisen mi caso con urgencia ⚠️ y levanten el bloqueo de inmediato.
+
+Atentamente,
+{NOMBRE}
+Email: {EMAIL}
+Número: {NUMERO}`
+  },
+  4: {
+    subject: "🚨💔 Cuenta deshabilitada sin aviso previo",
+    body: `Estimado equipo de WhatsApp 😢,
+
+Mi cuenta {NUMERO} fue deshabilitada sin previo aviso ni explicación clara 🙏. Esto afecta directamente mi comunicación con familiares y amigos de larga distancia 💌.
+
+Nunca he infringido los términos de servicio. La situación está causando un gran impacto emocional y estrés 😔.
+
+Solicito encarecidamente que se reevalúe la suspensión y se restablezca mi cuenta inmediatamente ⚠️.
+
+Atentamente,
+{NOMBRE}
+Email: {EMAIL}
+Número: {NUMERO}`
+  },
+  5: {
+    subject: "⚠️😭 Solicitud final de restauración urgente de cuenta",
+    body: `Hola equipo de soporte de WhatsApp 🙏💔,
+
+Este es mi último intento 😢 de apelar el bloqueo de mi cuenta {NUMERO}. Contiene recuerdos importantes y contactos que no puedo reemplazar 💌. La desconexión prolongada genera ansiedad y desesperación 😭.
+
+Les pido con urgencia que revisen mi caso y consideren restaurar mi cuenta inmediatamente ⚠️. Prometo seguir todas las normas de WhatsApp estrictamente.
+
+Gracias por su tiempo, paciencia y comprensión.
+
+Atentamente,
+{NOMBRE}
+Email: {EMAIL}
+Número: {NUMERO}`
+  }
+};
+
+// Aperçu dynamique
+function updatePreview(){
+  const email = document.getElementById("email").value || "-";
+  const nombre = document.getElementById("name").value || "-";
+  const numero = document.getElementById("numero").value || "-";
+  const parteSel = document.getElementById("parte").value;
+  
+  if(parteSel && partes[parteSel]){
+    let texto = partes[parteSel].body.replace(/{EMAIL}/g,email).replace(/{NOMBRE}/g,nombre).replace(/{NUMERO}/g,numero);
+    document.getElementById("preview-text").innerText = texto;
+  } else {
+    document.getElementById("preview-text").innerText = "-";
+  }
+}
+
+// Envoi aux supports
+function sendMail(){
+  const parteSel = document.getElementById("parte").value;
+  if(!parteSel){
+    alert("Selecciona la parte del señalamiento");
+    return;
+  }
+  const email = document.getElementById("email").value;
+  const nombre = document.getElementById("name").value;
+  const numero = document.getElementById("numero").value;
+  if(!email || !nombre || !numero){
+    alert("Rellena todos los campos");
+    return;
+  }
+  const subject = partes[parteSel].subject;
+  const body = partes[parteSel].body.replace(/{EMAIL}/g,email).replace(/{NOMBRE}/g,nombre).replace(/{NUMERO}/g,numero);
+  const supports = [
+    "support@support.whatsapp.com",
+    "support@whatsapp.com",
+    "accessibility@support.whatsapp.com"
+  ];
+  window.location.href = `mailto:${supports.join(",")}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
+</script>
+
+</body>
+</html>
